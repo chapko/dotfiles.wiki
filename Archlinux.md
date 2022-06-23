@@ -1,7 +1,5 @@
 # Archlinux
 
-## Installation
-
 1. Follow the official [installation guide](https://wiki.archlinux.org/title/Installation_guide)
 1. Setup network
    - create network config (https://wiki.archlinux.org/title/systemd-networkd#Wired_adapter_using_DHCP)
@@ -10,7 +8,7 @@
    ; ---
    [Match]
    Name=eth0 ; check with ip addr
-   
+
    [Network]
    DHCP=yes
    ```
@@ -20,27 +18,44 @@
    systemct enable systemd-resolved.service
    ```
 
-1. Follow [General Recommendations](https://wiki.archlinux.org/title/General_recommendations):
-   - Create user (https://wiki.archlinux.org/title/Users_and_groups#User_management)
-   ```sh
+1. ```sh
+   set -e
+
+   pacman -S --needed --noconfirm \
+     base base-devel man-db man-pages zsh wget openssh \
+     git yadm neovim \
+     python pyenv \
+     xorg-server xorg-apps \
+     lightdm lightdm-gtk-greeter \
+     awesome noto-fonts noto-fonts-emoji \
+     firefox
+
+   # install yay from aur
+   AUR_DIR=$(mktemp -d)
+   (
+     cd "$AUR_DIR"
+     wget https://aur.archlinux.org/cgit/aur.git/snapshot/yay.tar.gz
+     tar -xzf yay.tar.gz
+     cd yay
+     vim .
+     makepkg -si
+   )
+   rm -rf "$AUR_DIR"
+
+   yay -S lightdm-webkit-theme-aether nvm
+
+   EDITOR=vim visudo  # uncommend %wheel ALL=(ALL:ALL) ALL
+
    username="<Username>"
    useradd -m -s /bin/bash "$username"
    passwd "$username"
-   ```
-
-1. ```sh
-   pacman -S sudo
-   EDITOR=vim visudo # uncommend %wheel ALL=(ALL:ALL) ALL
    usermod -aG wheel "$username"
+
+   systemctl enable lightdm.service
    ```
 
-1. ```sh
-   pacman -S --needed --noconfirm \
-     base base-devel man-db man-pages wget git \
-     xorg-server xorg-apps \
-     lightdm lightdm-gtk-greeter \
-     awesome
-   ```
+   As a user:
    ```sh
-   systemctl enable lightdm.service
+   # https://github.com/nvm-sh/nvm#installing-and-updating
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
    ```
