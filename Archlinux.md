@@ -1,33 +1,14 @@
 # Archlinux
 
-1. Follow the official [installation guide](https://wiki.archlinux.org/title/Installation_guide)
-1. Setup network
-   - create network config (https://wiki.archlinux.org/title/systemd-networkd#Wired_adapter_using_DHCP)
-   ```ini
-   ; /etc/systemd/network/20-wired.network
-   ; ---
-   [Match]
-   Name=eth0 ; check with ip addr
-
-   [Network]
-   DHCP=yes
-   ```
-   - enable network services
+1. Follow archinstall script instructions:
    ```sh
-   systemct enable systemd-networkd.service
-   systemct enable systemd-resolved.service
+   archinstall
    ```
-
 1. ```sh
-   set -e
-
-   pacman -S --needed --noconfirm \
-     base base-devel man-db man-pages zsh wget openssh \
-     git yadm neovim \
+   pacman -S zsh git man-{db,pages} yadm neovim \
      python pyenv \
-     xorg-server xorg-apps \
-     lightdm lightdm-gtk-greeter \
-     awesome noto-fonts noto-fonts-emoji \
+     lightdm lightdm-{gtk,webkit2}-greeter \
+     noto-fonts{,-emoji} \
      firefox
 
    # install yay from aur
